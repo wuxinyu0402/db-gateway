@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: db-gateway
+  main:
+    # stdio 模式下 stdout 是 MCP 通信通道，不能输出 Banner 和任何控制台日志
+    banner-mode: off
+    web-application-type: none
+    log-startup-info: false
+  config:
+    # 敏感配置（数据源连接信息），该文件已被 gitignore
+    # DB_GATEWAY_HOME 可通过 -DDB_GATEWAY_HOME=... 或环境变量指定，未指定时为当前工作目录
+    import: optional:file:${DB_GATEWAY_HOME:.}/config/datasources.yml
+  ai:
+    mcp:
+      server:
+        name: db-gateway
+        version: 1.0.0
+        stdio: true
+
+gateway:
+  defaults:
+    max-rows: 200
+    query-timeout-seconds: 30

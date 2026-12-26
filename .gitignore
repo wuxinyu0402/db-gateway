@@ -1,0 +1,18 @@
+# 数据库连接配置（含 IP、账号、密码），禁止提交
+config/datasources.yml
+config/*.local.yml
+
+# 日志
+logs/
+*.log
+
+# 构建产物
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath

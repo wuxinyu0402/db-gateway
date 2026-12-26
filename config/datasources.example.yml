@@ -1,0 +1,29 @@
+# 数据源配置模板
+# 使用方法：复制本文件为同目录下的 datasources.yml，填入真实连接信息。
+# datasources.yml 已加入 .gitignore，不会被提交。
+
+gateway:
+  # 全局默认值（可省略，默认 200 行 / 30 秒）
+  defaults:
+    max-rows: 200
+    query-timeout-seconds: 30
+
+  # key 为数据源名称，AI 只能看到名称、描述和权限
+  datasources:
+    order_dev:
+      description: 订单库-开发环境
+      url: jdbc:mysql://127.0.0.1:3306/order_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+      username: readonly_user
+      password: change_me
+      # READ_ONLY（默认）| READ_WRITE（允许 INSERT/UPDATE/DELETE，仍禁止 DDL 和无 WHERE 的 UPDATE/DELETE）
+      permission: READ_ONLY
+
+    user_test:
+      description: 用户库-测试环境
+      url: jdbc:mysql://127.0.0.1:3306/user_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+      username: test_user
+      password: change_me
+      permission: READ_WRITE
+      # 可选：覆盖全局默认值
+      max-rows: 500
+      query-timeout-seconds: 60
